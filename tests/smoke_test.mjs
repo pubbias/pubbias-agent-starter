@@ -51,6 +51,16 @@ for (const [label, v] of [
 }
 assert.ok(srv.title.length <= 100, `server.json title > 100 chars: ${srv.title.length}`);
 assert.ok(srv.description.length <= 100, `server.json description > 100 chars: ${srv.description.length}`);
+const ociPkgs = (srv.packages || []).filter((p) => p.registryType === "oci");
+assert.ok(ociPkgs.length >= 1, "server.json must declare at least one OCI package");
+for (const ociPkg of ociPkgs) {
+  assert.equal("registryBaseUrl" in ociPkg, false, "OCI package must not carry registryBaseUrl");
+  assert.equal("version" in ociPkg, false, "OCI package must embed version in identifier");
+  assert.ok(
+    String(ociPkg.identifier || "").endsWith(`:${EXPECTED_VERSION}`),
+    `OCI identifier missing :${EXPECTED_VERSION}: ${ociPkg.identifier}`
+  );
+}
 
 // 3. Ephemeral Streamable HTTP mock + stdio bridge integration test
 const seenHeaders = [];

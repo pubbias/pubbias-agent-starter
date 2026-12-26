@@ -59,6 +59,22 @@
       "transport": {
         "type": "stdio"
       }
+    },
+    {
+      "registryType": "oci",
+      "identifier": "docker.io/pubbias/mcp:1.2.0",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    },
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/pubbias/pubbias-mcp:1.2.0",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
     }
   ]
 }

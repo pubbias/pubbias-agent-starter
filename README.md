@@ -47,7 +47,7 @@ When an LLM or RAG pipeline searches PubMed or full-text biomedical corpora for 
 | **5** | **Cursor IDE** | `.cursor/mcp.json`<br />`.cursor/rules/pubbias.mdc` | Clone or copy `.cursor/mcp.json` (`"url": "https://pubbias.com/mcp"`) |
 | **6** | **Cline / Roo Code** | `llms-install.md`<br />`assets/logo-400.png` | Point Cline at `llms-install.md` or add `"type": "streamableHttp", "url": "https://pubbias.com/mcp"` |
 | **7** | **Glama.ai &amp; VS Code Copilot / Windsurf** | `glama.json`<br />`/.well-known/mcp/server-card.json` | Add `"pubbias": { "type": "http", "url": "https://pubbias.com/mcp" }` in `mcp.json` |
-| **8** | **Docker / OCI Container** (Non-Root `USER node`) | `Dockerfile`<br />`SECURITY.md` | `docker build -t pubbias-mcp . && docker run -i --rm pubbias-mcp` |
+| **8** | **Docker / Multi-Arch OCI Container** (`linux/amd64` + `linux/arm64`, `USER node`) | `Dockerfile`<br />`DOCKERHUB_OVERVIEW.md`<br />`SECURITY.md` | `docker run -i --rm docker.io/pubbias/mcp:1.2.0`<br />*(or GHCR: `docker run -i --rm ghcr.io/pubbias/pubbias-mcp:1.2.0`)* |
 
 ---
 

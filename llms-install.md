@@ -79,24 +79,20 @@ Using **Node.js / `npx`** (`npm:pubbias-mcp`, zero runtime dependencies):
 
 *(From a local clone of `pubbias-agent-starter`, set `"command": "node"` and `"args": ["/absolute/path/to/pubbias-agent-starter/bin/pubbias-mcp.mjs"]`.)*
 
-### Option C: Non-Root Docker Container (`stdio`)
-
-```bash
-git clone https://github.com/pubbias/pubbias-agent-starter.git
-cd pubbias-agent-starter
-docker build -t pubbias-mcp:local .
-```
+### Option C: Multi-Arch Non-Root OCI Container (`linux/amd64` + `linux/arm64`)
 
 ```json
 {
   "mcpServers": {
     "pubbias": {
       "command": "docker",
-      "args": ["run", "-i", "--rm", "pubbias-mcp:local"]
+      "args": ["run", "-i", "--rm", "docker.io/pubbias/mcp:1.2.0"]
     }
   }
 }
 ```
+
+*(Also published on GitHub Container Registry as `ghcr.io/pubbias/pubbias-mcp:1.2.0`.)*
 
 ---
 
