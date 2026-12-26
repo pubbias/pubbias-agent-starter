@@ -22,6 +22,7 @@
     <a href="https://pubbias.com/intervention/nmn"><img src="https://pubbias.com/badge/intervention/nmn.svg" alt="NMN Live Denominator Badge" /></a>
     <a href="https://pubbias.com/intervention/resveratrol"><img src="https://pubbias.com/badge/intervention/resveratrol.svg" alt="Resveratrol Live Denominator Badge" /></a>
     <a href="https://pubbias.com/trial/NCT04664361"><img src="https://pubbias.com/badge/nct/NCT04664361.svg" alt="NCT04664361 5-Tier Primary Gate Verdict Badge" /></a>
+    <a href="https://colab.research.google.com/github/pubbias/pubbias-agent-starter/blob/main/notebooks/pubbias_doi_audit_and_dehype_demo.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open PubBias DOI Audit &amp; Bayesian De-Hype Demo in Google Colab" /></a>
   </p>
 </div>
 
@@ -165,7 +166,14 @@ console.log(audit.pubbias_survival_score, stack.monthly_hype_tax_usd, stack.sand
 
 ---
 
-## Zero-Dependency Runnable Examples (`Python 3.9+` &amp; `TypeScript / Node 22+`)
+## Zero-Dependency Runnable Examples &amp; 1-Click Google Colab Notebook (`Python 3.9+` &amp; `TypeScript / Node 22+`)
+
+### 0. Interactive Pre-Executed Jupyter Notebook (`Open in Google Colab` &amp; Kaggle Benchmark)
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pubbias/pubbias-agent-starter/blob/main/notebooks/pubbias_doi_audit_and_dehype_demo.ipynb)
+
+- **Notebook Path**: [`notebooks/pubbias_doi_audit_and_dehype_demo.ipynb`](https://github.com/pubbias/pubbias-agent-starter/blob/main/notebooks/pubbias_doi_audit_and_dehype_demo.ipynb)
+- Ships **pre-executed (`nbformat 4.5`)** with 3 embedded high-DPI figures: (1) statutory completed participant denominator funnels across clinical anchors vs. high-attrition longevity compounds, (2) live 5-Tier Primary Result Gate `NCT04664361` &amp; batch `DOI` mirage screening, (3) empirical lag curve `w(Δt)` + continuous `ρ_sel ∈ [0, 1]` Bayesian shrinkage trajectories, and (4) Top 150 academic vs. commercial sponsor disclosure audit + zero-cookie `#stack=` Monthly Hype Tax sandbox deep-link.
 
 ### 1. Batch-Screen Systematic Review / Meta-Analysis Candidate DOIs for Protocol &amp; Review Mirages
 

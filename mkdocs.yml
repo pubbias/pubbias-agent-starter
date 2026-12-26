@@ -1,0 +1,54 @@
+site_name: PubBias Protocol & SDK Documentation
+site_description: Technical documentation for the PubBias Five-Tier Primary Result Gate, explicit-denominator Bayesian file-drawer shrinkage, keyless Streamable HTTP /mcp, OpenAPI 3.1, and Python / TypeScript / R SDKs.
+site_author: PubBias Research
+site_url: https://pubbias.github.io/pubbias-agent-starter/
+repo_url: https://github.com/pubbias/pubbias-agent-starter
+repo_name: pubbias/pubbias-agent-starter
+docs_dir: docs
+
+theme:
+  name: material
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+
+plugins:
+  - search
+
+markdown_extensions:
+  - tables
+  - admonition
+  - attr_list
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+
+extra_css:
+  - stylesheets/pubbias.css
+
+nav:
+  - Overview & Architecture: index.md
+  - Five-Tier Primary Result Gate: primary-result-gate.md
+  - Lag & Bayesian Shrinkage Math: methodology-and-math.md
+  - Keyless MCP & OpenAPI 3.1: mcp-and-openapi.md
+  - Python, TypeScript & R SDKs: sdk-python-ts-r.md

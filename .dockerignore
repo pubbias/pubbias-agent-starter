@@ -9,6 +9,9 @@ dist
 build
 *.egg-info
 assets
+docs
+mkdocs.yml
+.readthedocs.yaml
 examples
 tests
 .claude-plugin
