@@ -245,6 +245,7 @@ If you use PubBias, its Five-Tier Primary Result Gate, or its explicit-denominat
 - **Technical Note (CERN Zenodo · CC BY 4.0)**: *"Auditing the Unpublished Clinical Trial Denominator: A Five-Tier Primary Result Gate and Explicit-Denominator Bayesian Shrinkage Protocol Across 5,355 NIH Interventional Studies"*
 - **Permanent Version DOI (`v1.2.0`)**: [**`10.5281/zenodo.25664438`**](https://doi.org/10.5281/zenodo.25664438) · [Zenodo Record (`25664438`)](https://zenodo.org/records/25664438)
 - **Concept DOI (All Versions)**: [**`10.5281/zenodo.25664437`**](https://doi.org/10.5281/zenodo.25664437)
+- **Center for Open Science (`OSF.io`) Open-Ended Registration &amp; DataCite DOI**: [**`10.17605/OSF.IO/E3WCB`**](https://doi.org/10.17605/OSF.IO/E3WCB) · [OSF Registry (`e3wcb`)](https://osf.io/e3wcb)
 
 ```bibtex
 @techreport{pubbias2026denominator,
