@@ -39,23 +39,26 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Prepare canonical OCI tags & detect optional Account-C Docker Hub secret
+        id: meta
+        env:
+          DH_TOKEN_PROBE: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          TAGS="ghcr.io/pubbias/pubbias-mcp:1.2.0,ghcr.io/pubbias/pubbias-mcp:latest"
+          if [ -n "$DH_TOKEN_PROBE" ]; then
+            TAGS="$TAGS,docker.io/pubbias/mcp:1.2.0,docker.io/pubbias/mcp:latest"
+            echo "has_dockerhub=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_dockerhub=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "tags=$TAGS" >> "$GITHUB_OUTPUT"
+
       - name: Log in to Docker Hub (optional dual-push when Account-C secret is set)
-        if: ${{ secrets.DOCKERHUB_TOKEN != '' }}
+        if: ${{ steps.meta.outputs.has_dockerhub == 'true' }}
         uses: docker/login-action@v3
         with:
           username: ${{ vars.DOCKERHUB_USERNAME || 'pubbias' }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
-
-      - name: Prepare canonical OCI tags
-        id: meta
-        env:
-          HAS_DOCKERHUB: ${{ secrets.DOCKERHUB_TOKEN != '' && 'true' || 'false' }}
-        run: |
-          TAGS="ghcr.io/pubbias/pubbias-mcp:1.2.0,ghcr.io/pubbias/pubbias-mcp:latest"
-          if [ "$HAS_DOCKERHUB" = "true" ]; then
-            TAGS="$TAGS,docker.io/pubbias/mcp:1.2.0,docker.io/pubbias/mcp:latest"
-          fi
-          echo "tags=$TAGS" >> "$GITHUB_OUTPUT"
 
       - name: Build and push multi-arch OCI image (linux/amd64 + linux/arm64)
         id: push
@@ -86,7 +89,7 @@ jobs:
           push-to-registry: true
 
       - name: Sync DOCKERHUB_OVERVIEW.md to Docker Hub repository page
-        if: ${{ secrets.DOCKERHUB_TOKEN != '' }}
+        if: ${{ steps.meta.outputs.has_dockerhub == 'true' }}
         env:
           DH_USER: ${{ vars.DOCKERHUB_USERNAME || 'pubbias' }}
           DH_PAT: ${{ secrets.DOCKERHUB_TOKEN }}
