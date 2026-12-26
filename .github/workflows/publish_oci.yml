@@ -97,6 +97,7 @@ jobs:
           python3 - <<'PY'
           import json
           import os
+          import urllib.error
           import urllib.request
           from pathlib import Path
 
@@ -148,6 +149,14 @@ jobs:
               },
               method="PATCH",
           )
-          with urllib.request.urlopen(patch_req, timeout=15) as resp:
-              print("Synced DOCKERHUB_OVERVIEW.md -> HTTP", resp.status)
+          try:
+              with urllib.request.urlopen(patch_req, timeout=15) as resp:
+                  print("Synced DOCKERHUB_OVERVIEW.md -> HTTP", resp.status)
+          except urllib.error.HTTPError as exc:
+              if exc.code in (401, 403):
+                  print(
+                      f"NOTICE: Skipping overview PATCH (HTTP {exc.code}; least-privilege Read/Write PAT lacks Delete/Admin scope)."
+                  )
+              else:
+                  raise
           PY
