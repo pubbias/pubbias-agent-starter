@@ -6,7 +6,7 @@
   "license": "MIT",
   "type": "module",
   "bin": {
-    "pubbias-mcp": "./bin/pubbias-mcp.mjs"
+    "pubbias-mcp": "bin/pubbias-mcp.mjs"
   },
   "files": [
     "bin/",
