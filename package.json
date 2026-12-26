@@ -1,0 +1,62 @@
+{
+  "name": "pubbias-mcp",
+  "version": "1.2.0",
+  "mcpName": "com.pubbias/mcp",
+  "description": "Keyless MCP stdio-to-Streamable-HTTP bridge & 8-host AI agent starter kit for PubBias (pubbias.com) — auditing unpublished NIH ClinicalTrials.gov denominators, >24m unreported participant shares, and 5-Tier Primary Result Gate paper DOIs/PMIDs.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "pubbias-mcp": "./bin/pubbias-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "skills/",
+    "server.json",
+    "glama.json",
+    "llms-install.md",
+    "GEMINI.md",
+    "gemini-extension.json",
+    "SECURITY.md",
+    "README.md",
+    "LICENSE",
+    "assets/logo-400.png",
+    "assets/icon-512.png"
+  ],
+  "scripts": {
+    "start": "node ./bin/pubbias-mcp.mjs",
+    "test": "node ./tests/smoke_test.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "homepage": "https://pubbias.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pubbias/pubbias-agent-starter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pubbias/pubbias-agent-starter/issues",
+    "email": "audit@pubbias.com"
+  },
+  "author": "PubBias <audit@pubbias.com> (https://pubbias.com)",
+  "keywords": [
+    "mcp-server",
+    "model-context-protocol",
+    "mcp",
+    "agent-skills",
+    "claude-skills",
+    "claude-code-plugin",
+    "gemini-cli-extension",
+    "ai-agents",
+    "clinical-trials",
+    "clinicaltrials-gov",
+    "publication-bias",
+    "pubmed",
+    "evidence-based-medicine",
+    "systematic-review",
+    "metascience",
+    "bibliometrics",
+    "longevity",
+    "bioinformatics"
+  ]
+}

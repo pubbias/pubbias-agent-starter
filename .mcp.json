@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pubbias": {
+      "type": "http",
+      "url": "https://pubbias.com/mcp"
+    }
+  }
+}

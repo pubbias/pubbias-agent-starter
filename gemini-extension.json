@@ -1,0 +1,11 @@
+{
+  "name": "pubbias",
+  "version": "1.2.0",
+  "description": "Keyless clinical trial denominator & publication bias audit across NIH ClinicalTrials.gov, PubMed, EuropePMC, and Crossref (6 read-only Streamable HTTP MCP tools).",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "pubbias": {
+      "httpUrl": "https://pubbias.com/mcp"
+    }
+  }
+}

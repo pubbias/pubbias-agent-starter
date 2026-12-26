@@ -1,0 +1,23 @@
+{
+  "name": "pubbias",
+  "version": "1.2.0",
+  "description": "Audit unpublished NIH ClinicalTrials.gov trial denominators, >24m unreported participant shares, 5-Tier Primary Result Gate verdicts, reverse paper DOIs/PMIDs, and Bayesian survival scores via PubBias's keyless Streamable HTTP MCP.",
+  "author": {
+    "name": "PubBias",
+    "email": "audit@pubbias.com",
+    "url": "https://pubbias.com"
+  },
+  "homepage": "https://pubbias.com",
+  "repository": "https://github.com/pubbias/pubbias-agent-starter",
+  "privacyPolicyUrl": "https://pubbias.com/privacy",
+  "icon": "assets/icon-512.png",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "clinical-trials",
+    "publication-bias",
+    "pubmed",
+    "evidence-based-medicine",
+    "longevity"
+  ]
+}

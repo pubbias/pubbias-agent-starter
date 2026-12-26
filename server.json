@@ -1,0 +1,54 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.pubbias/mcp",
+  "title": "PubBias Clinical Trial Denominator & Publication Bias Audit",
+  "description": "Audit unpublished NIH ClinicalTrials.gov denominators, reverse-verify DOIs/PMIDs & survival scores.",
+  "version": "1.2.0",
+  "websiteUrl": "https://pubbias.com",
+  "repository": {
+    "url": "https://github.com/pubbias/pubbias-agent-starter",
+    "source": "github",
+    "id": "1512496096"
+  },
+  "icons": [
+    {
+      "src": "https://pubbias.com/logo-400.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "400x400"
+      ]
+    },
+    {
+      "src": "https://pubbias.com/icon-192.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "192x192"
+      ]
+    },
+    {
+      "src": "https://pubbias.com/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://pubbias.com/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "pubbias-mcp",
+      "version": "1.2.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
