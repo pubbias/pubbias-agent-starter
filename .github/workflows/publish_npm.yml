@@ -1,4 +1,4 @@
-name: Publish pubbias-mcp to npm (OIDC Trusted Publisher)
+name: Publish pubbias-mcp & @pubbias/math to npm (OIDC Trusted Publisher)
 
 on:
   release:
@@ -25,10 +25,18 @@ jobs:
       - name: Upgrade npm for OIDC Trusted Publishing support
         run: npm install -g npm@latest
 
-      - name: Run zero-dependency smoke tests
-        run: npm test
+      - name: Run zero-dependency smoke tests (pubbias-mcp + @pubbias/math)
+        run: |
+          npm test
+          node ./packages/math/tests/smoke_test.mjs
 
       - name: Publish pubbias-mcp with Sigstore provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --provenance --access public
+
+      - name: Publish @pubbias/math with Sigstore provenance
+        working-directory: ./packages/math
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: npm publish --provenance --access public
@@ -38,3 +46,5 @@ jobs:
         run: |
           curl -sS -m 10 -X PUT "https://registry.npmmirror.com/pubbias-mcp/sync" || true
           curl -sS -m 10 -X POST "https://registry-direct.npmmirror.com/-/package/pubbias-mcp/syncs" || true
+          curl -sS -m 10 -X PUT "https://registry.npmmirror.com/@pubbias%2fmath/sync" || true
+          curl -sS -m 10 -X POST "https://registry-direct.npmmirror.com/-/package/@pubbias%2fmath/syncs" || true

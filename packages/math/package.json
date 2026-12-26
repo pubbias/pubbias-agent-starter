@@ -1,0 +1,68 @@
+{
+  "name": "@pubbias/math",
+  "version": "1.2.0",
+  "description": "Zero-dependency Bayesian publication-bias shrinkage, Kaplan-Meier publication-lag maturity weights w(Δt), and #stack= Monthly Hype Tax math kernel for PubBias (pubbias.com/methodology).",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./dehype": {
+      "types": "./dist/dehype.d.ts",
+      "default": "./dist/dehype.js"
+    },
+    "./kaplan-meier": {
+      "types": "./dist/kaplan_meier.d.ts",
+      "default": "./dist/kaplan_meier.js"
+    },
+    "./hype-tax": {
+      "types": "./dist/hype_tax.d.ts",
+      "default": "./dist/hype_tax.js"
+    }
+  },
+  "files": [
+    "dist/",
+    "src/",
+    "jsr.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node ./tests/smoke_test.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "homepage": "https://pubbias.com/methodology",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pubbias/pubbias-agent-starter.git",
+    "directory": "packages/math"
+  },
+  "bugs": {
+    "url": "https://github.com/pubbias/pubbias-agent-starter/issues",
+    "email": "audit@pubbias.com"
+  },
+  "author": "PubBias <audit@pubbias.com> (https://pubbias.com)",
+  "keywords": [
+    "publication-bias",
+    "clinical-trials",
+    "clinicaltrials-gov",
+    "bayesian-inference",
+    "truncated-normal",
+    "kaplan-meier",
+    "file-drawer-effect",
+    "metascience",
+    "bibliometrics",
+    "evidence-based-medicine",
+    "systematic-review",
+    "longevity",
+    "jsr",
+    "typescript"
+  ]
+}

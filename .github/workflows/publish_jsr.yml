@@ -1,0 +1,40 @@
+name: Publish @pubbias/math to JSR (OIDC + Sigstore Provenance)
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish-jsr:
+    name: Fast-check isolatedDeclarations & publish @pubbias/math to JSR via OIDC
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22 for ESM & subpath smoke verification
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run @pubbias/math zero-dependency smoke tests
+        working-directory: ./packages/math
+        run: node ./tests/smoke_test.mjs
+
+      - name: Setup Deno v2
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Verify JSR fast-check (zero slow types) & package dry-run
+        working-directory: ./packages/math
+        run: deno publish --dry-run
+
+      - name: Publish @pubbias/math v1.2.0 to JSR with OIDC Sigstore Provenance
+        working-directory: ./packages/math
+        run: deno publish

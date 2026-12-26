@@ -124,6 +124,47 @@ print(build_stack_sandbox_url([("Mitopure", 115), ("Uthever", 68), ("creatine", 
 
 ---
 
+## Official TypeScript / JavaScript Math Kernel ([`jsr:@pubbias/math`](https://jsr.io/@pubbias/math) · Zero Dependencies)
+
+[`@pubbias/math`](https://jsr.io/@pubbias/math) ([source in `packages/math/`](https://github.com/pubbias/pubbias-agent-starter/tree/main/packages/math)) ships the exact `<0.2ms` TypeScript math kernel running inside `pubbias.com`'s browser sandbox and Cloudflare Workers edge—compiled with `isolatedDeclarations: true` across **Deno, Node.js, Cloudflare Workers, Bun, and Web Browsers**:
+
+```bash
+deno add jsr:@pubbias/math
+# or via Node / Bun / pnpm:
+npx jsr add @pubbias/math
+npm install @pubbias/math
+```
+
+```ts
+import {
+  classifyMaturityTier,
+  computeDehypeMetrics,
+  computeStackHypeTax,
+  maturityWeight,
+  trialSmdSe,
+} from "@pubbias/math";
+
+const wLag = maturityWeight(49.48); // 0.9274 -> classifyMaturityTier(49.48) === "CONFIRMED_GHOST"
+const audit = computeDehypeMetrics({
+  pub_trials: [{ n: 48, d_hat: 0.54, sigma: trialSmdSe(48) }],
+  silent_trials: [{ nct_id: "NCT04664361", n: 131, sigma: trialSmdSe(131), w: wLag }],
+  disclosed_participants: 48,
+  silent_weighted_participants: 131 * wLag,
+  independent_disclosed_trials: 1,
+  total_disclosed_trials: 1,
+  prospective_share: 0.8,
+  hard_endpoint_share: 0.5,
+  redline_penalty: 5.0,
+});
+const stack = computeStackHypeTax([
+  { slug: "urolithin-a", monthly_usd: 115, survival_score: audit.pubbias_survival_score },
+  { slug: "creatine", monthly_usd: 18, survival_score: 81.5 },
+]);
+console.log(audit.pubbias_survival_score, stack.monthly_hype_tax_usd, stack.sandbox_url);
+```
+
+---
+
 ## Zero-Dependency Runnable Examples (`Python 3.9+` &amp; `TypeScript / Node 22+`)
 
 ### 1. Batch-Screen Systematic Review / Meta-Analysis Candidate DOIs for Protocol &amp; Review Mirages
