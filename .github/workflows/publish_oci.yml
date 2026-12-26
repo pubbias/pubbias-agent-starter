@@ -106,14 +106,32 @@ jobs:
           pat = os.environ["DH_PAT"].strip()
           overview = Path("DOCKERHUB_OVERVIEW.md").read_text(encoding="utf-8")
 
-          login_req = urllib.request.Request(
-              "https://hub.docker.com/v2/users/login/",
-              data=json.dumps({"username": user, "password": pat}).encode("utf-8"),
-              headers={"Content-Type": "application/json", "Accept": "application/json"},
-              method="POST",
-          )
-          with urllib.request.urlopen(login_req, timeout=15) as resp:
-              jwt_token = json.loads(resp.read().decode("utf-8"))["token"]
+          auth_header = ""
+          try:
+              tok_req = urllib.request.Request(
+                  "https://hub.docker.com/v2/auth/token",
+                  data=json.dumps({"identifier": user, "secret": pat}).encode("utf-8"),
+                  headers={"Content-Type": "application/json", "Accept": "application/json"},
+                  method="POST",
+              )
+              with urllib.request.urlopen(tok_req, timeout=15) as resp:
+                  tok_doc = json.loads(resp.read().decode("utf-8"))
+                  access_tok = tok_doc.get("access_token") or tok_doc.get("token")
+                  if access_tok:
+                      auth_header = f"Bearer {access_tok}"
+          except Exception:
+              auth_header = ""
+
+          if not auth_header:
+              login_req = urllib.request.Request(
+                  "https://hub.docker.com/v2/users/login/",
+                  data=json.dumps({"username": user, "password": pat}).encode("utf-8"),
+                  headers={"Content-Type": "application/json", "Accept": "application/json"},
+                  method="POST",
+              )
+              with urllib.request.urlopen(login_req, timeout=15) as resp:
+                  jwt_token = json.loads(resp.read().decode("utf-8"))["token"]
+                  auth_header = f"JWT {jwt_token}"
 
           patch_req = urllib.request.Request(
               "https://hub.docker.com/v2/repositories/pubbias/mcp/",
@@ -126,7 +144,7 @@ jobs:
               headers={
                   "Content-Type": "application/json",
                   "Accept": "application/json",
-                  "Authorization": f"JWT {jwt_token}",
+                  "Authorization": auth_header,
               },
               method="PATCH",
           )
