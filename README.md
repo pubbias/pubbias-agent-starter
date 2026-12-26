@@ -172,7 +172,7 @@ console.log(audit.pubbias_survival_score, stack.monthly_hype_tax_usd, stack.sand
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pubbias/pubbias-agent-starter/blob/main/notebooks/pubbias_doi_audit_and_dehype_demo.ipynb)
 
-- **Notebook Path**: [`notebooks/pubbias_doi_audit_and_dehype_demo.ipynb`](https://github.com/pubbias/pubbias-agent-starter/blob/main/notebooks/pubbias_doi_audit_and_dehype_demo.ipynb)
+- **Notebook Path**: [`notebooks/pubbias_doi_audit_and_dehype_demo.ipynb`](https://github.com/pubbias/pubbias-agent-starter/blob/main/notebooks/pubbias_doi_audit_and_dehype_demo.ipynb) · **Kaggle Open-Science Benchmark Dataset (`CC BY 4.0` · DR 92)**: [`https://www.kaggle.com/datasets/pubbiasresearch/nih-clinical-trial-publication-bias-benchmark`](https://www.kaggle.com/datasets/pubbiasresearch/nih-clinical-trial-publication-bias-benchmark)
 - Ships **pre-executed (`nbformat 4.5`)** with 3 embedded high-DPI figures: (1) statutory completed participant denominator funnels across clinical anchors vs. high-attrition longevity compounds, (2) live 5-Tier Primary Result Gate `NCT04664361` &amp; batch `DOI` mirage screening, (3) empirical lag curve `w(Δt)` + continuous `ρ_sel ∈ [0, 1]` Bayesian shrinkage trajectories, and (4) Top 150 academic vs. commercial sponsor disclosure audit + zero-cookie `#stack=` Monthly Hype Tax sandbox deep-link.
 
 ### 1. Batch-Screen Systematic Review / Meta-Analysis Candidate DOIs for Protocol &amp; Review Mirages
