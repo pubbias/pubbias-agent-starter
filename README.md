@@ -230,6 +230,27 @@ npm test
 - **100% Conflict-Free Public Bibliometric Protocol**: PubBias accepts **zero supplement sponsorships**, embeds **zero affiliate links**, sets **zero tracking cookies**, and provides **zero medical advice, clinical diagnosis, or dosage recommendations**. Every metric reflects reproducible statutory registry ([NIH ClinicalTrials.gov](https://clinicaltrials.gov)) and open bibliometric ([PubMed](https://pubmed.ncbi.nlm.nih.gov), [EuropePMC](https://europepmc.org), [Crossref](https://www.crossref.org)) statistics. Full methodology: [**pubbias.com/methodology**](https://pubbias.com/methodology) · Privacy: [**pubbias.com/privacy**](https://pubbias.com/privacy).
 - **Report Missing Primary Trial DOIs**: Know a peer-reviewed primary outcome publication whose metadata omitted its NIH `NCT` identifier? Submit it via any trial card on [**pubbias.com**](https://pubbias.com), email **`audit@pubbias.com`**, or reach [**`@pubbias_com`**](https://x.com/pubbias_com) on X.
 
+## Academic Citation (`CITATION.cff` · CERN Zenodo Permanent DOI)
+
+If you use PubBias, its Five-Tier Primary Result Gate, or its explicit-denominator Bayesian survival scores in academic meta-research, systematic reviews, or AI systems, please cite our open-access CERN Zenodo technical note (or click GitHub's **"Cite this repository"** card in the right sidebar):
+
+- **Technical Note (CERN Zenodo · CC BY 4.0)**: *"Auditing the Unpublished Clinical Trial Denominator: A Five-Tier Primary Result Gate and Explicit-Denominator Bayesian Shrinkage Protocol Across 5,355 NIH Interventional Studies"*
+- **Permanent Version DOI (`v1.2.0`)**: [**`10.5281/zenodo.25664438`**](https://doi.org/10.5281/zenodo.25664438) · [Zenodo Record (`25664438`)](https://zenodo.org/records/25664438)
+- **Concept DOI (All Versions)**: [**`10.5281/zenodo.25664437`**](https://doi.org/10.5281/zenodo.25664437)
+
+```bibtex
+@techreport{pubbias2026denominator,
+  author      = {{PubBias Research}},
+  title       = {Auditing the Unpublished Clinical Trial Denominator: A Five-Tier Primary Result Gate and Explicit-Denominator Bayesian Shrinkage Protocol Across 5,355 NIH Interventional Studies},
+  institution = {PubBias Clinical Denominator Audit Protocol},
+  year        = {2026},
+  month       = {12},
+  version     = {1.2.0},
+  doi         = {10.5281/zenodo.25664438},
+  url         = {https://doi.org/10.5281/zenodo.25664438}
+}
+```
+
 ## License
 
 Released under the [MIT License](https://github.com/pubbias/pubbias-agent-starter/blob/main/LICENSE).

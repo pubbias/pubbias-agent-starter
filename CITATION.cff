@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use PubBias, its Five-Tier Primary Result Gate, or its explicit-denominator Bayesian survival scores in research or AI workflows, please cite this protocol using the metadata below."
+title: "PubBias: Unpublished Clinical Trial Denominator & Publication Bias Audit Protocol"
+type: software
+authors:
+  - name: "PubBias Research"
+    website: "https://pubbias.com"
+    email: "audit@pubbias.com"
+version: "1.2.0"
+doi: "10.5281/zenodo.25664438"
+date-released: "2026-12-27"
+url: "https://pubbias.com"
+repository-code: "https://github.com/pubbias/pubbias-agent-starter"
+license: MIT
+keywords:
+  - "publication-bias"
+  - "clinical-trials"
+  - "clinicaltrials-gov"
+  - "file-drawer-problem"
+  - "bibliometrics"
+  - "metascience"
+  - "bayesian-shrinkage"
+  - "systematic-review"
+  - "evidence-based-medicine"
+  - "model-context-protocol"
+preferred-citation:
+  type: report
+  title: "Auditing the Unpublished Clinical Trial Denominator: A Five-Tier Primary Result Gate and Explicit-Denominator Bayesian Shrinkage Protocol Across 5,355 NIH Interventional Studies"
+  authors:
+    - name: "PubBias Research"
+      website: "https://pubbias.com"
+      email: "audit@pubbias.com"
+  institution:
+    name: "PubBias Clinical Denominator Audit Protocol"
+    website: "https://pubbias.com"
+  doi: "10.5281/zenodo.25664438"
+  url: "https://pubbias.com/methodology"
+  year: 2026
+  month: 12
+  date-published: "2026-12-27"
+  version: "1.2.0"
+  license: CC-BY-4.0
