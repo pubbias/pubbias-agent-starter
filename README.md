@@ -2,18 +2,18 @@
 <div align="center">
   <a href="https://pubbias.com">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark-1280x360.png" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light-1280x360.png" />
-      <img alt="PubBias (pubbias.com) — 8-Host MCP &amp; Agent Skills Starter Kit" src="./assets/banner-dark-1280x360.png" width="100%" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pubbias/pubbias-agent-starter/main/assets/banner-dark-1280x360.png" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/pubbias/pubbias-agent-starter/main/assets/banner-light-1280x360.png" />
+      <img alt="PubBias (pubbias.com) — Python SDK, 8-Host MCP &amp; Agent Skills Starter Kit" src="https://raw.githubusercontent.com/pubbias/pubbias-agent-starter/main/assets/banner-dark-1280x360.png" width="100%" />
     </picture>
   </a>
 
   <br />
 
-  <h1>PubBias Agent Starter (<code>com.pubbias/mcp</code>)</h1>
+  <h1>PubBias Python SDK &amp; 8-Host Agent Starter (<code>com.pubbias/mcp</code>)</h1>
   <p>
     <strong>"PubMed indexes the published numerator. PubBias audits the unpublished denominator."</strong><br />
-    <sub>100% Free &amp; Keyless Streamable HTTP MCP · Stdio Bridge · Agent Skill · Claude Code Plugin · Gemini CLI Extension · Zero-Dep Python &amp; TypeScript Examples</sub>
+    <sub>Zero-Dependency Python SDK &amp; CLI (<code>pip install pubbias</code> · <code>uvx pubbias</code>) · Keyless Streamable HTTP MCP · Agent Skill · Claude Code Plugin · Gemini CLI Extension</sub>
   </p>
 
   <p>
@@ -43,7 +43,7 @@ When an LLM or RAG pipeline searches PubMed or full-text biomedical corpora for 
 | **1** | **Claude Code** (Plugin Marketplace &amp; HTTP MCP) | `.claude-plugin/plugin.json`<br />`.claude-plugin/marketplace.json`<br />`.mcp.json` | `/plugin install pubbias --marketplace pubbias/pubbias-agent-starter`<br />*(or CLI: `claude plugin marketplace add pubbias/pubbias-agent-starter && claude plugin install pubbias@pubbias` / `claude mcp add --transport http pubbias https://pubbias.com/mcp`)* |
 | **2** | **Agent Skills** (`agentskills.io` / Vercel `skills.sh` / Codex) | `skills/pubbias/SKILL.md` | `npx skills add pubbias/pubbias-agent-starter` |
 | **3** | **Google Gemini CLI** | `gemini-extension.json`<br />`GEMINI.md` | `gemini extensions install https://github.com/pubbias/pubbias-agent-starter` |
-| **4** | **Official MCP Registry &amp; Node `stdio` Clients** | `server.json`<br />`package.json`<br />`bin/pubbias-mcp.mjs` | Streamable HTTP: `https://pubbias.com/mcp`<br />Local stdio bridge: `node ./bin/pubbias-mcp.mjs` *(or `npx -y pubbias-mcp`)* |
+| **4** | **Official MCP Registry, Python `uvx` &amp; Node `stdio`** | `server.json`<br />`pyproject.toml` (`pubbias`)<br />`package.json` (`pubbias-mcp`) | Streamable HTTP: `https://pubbias.com/mcp`<br />Python stdio: `uvx pubbias` *(or `pip install pubbias && pubbias-mcp`)*<br />Node stdio: `npx -y pubbias-mcp` |
 | **5** | **Cursor IDE** | `.cursor/mcp.json`<br />`.cursor/rules/pubbias.mdc` | Clone or copy `.cursor/mcp.json` (`"url": "https://pubbias.com/mcp"`) |
 | **6** | **Cline / Roo Code** | `llms-install.md`<br />`assets/logo-400.png` | Point Cline at `llms-install.md` or add `"type": "streamableHttp", "url": "https://pubbias.com/mcp"` |
 | **7** | **Glama.ai &amp; VS Code Copilot / Windsurf** | `glama.json`<br />`/.well-known/mcp/server-card.json` | Add `"pubbias": { "type": "http", "url": "https://pubbias.com/mcp" }` in `mcp.json` |
@@ -63,6 +63,64 @@ All 6 tools annotate `readOnlyHint: true`, validate strict `additionalProperties
 | `audit_publication` | `identifier` *(req: DOI / PMID / URL)* | Reverse-audits **6,594+** indexed papers to distinguish `VERIFIED_PRIMARY_RESULT` from `PROTOCOL_ONLY_MIRAGE`, `REVIEW_OR_EDITORIAL`, or retractions, plus parent denominator stats. |
 | `get_category_leaderboard` | `category?`, `limit?` | Ranks entities across `all`, `high_attrition`, `anchors` (`N >= 1,000`), 6 tracks, or **8** domain-specific health outcome subsets. |
 | `audit_supplement_stack_lite` | `items` *(req: `Array<{intervention, monthly_usd?}>`)* | Computes Monthly Hype Tax exposure, explicitly flags any `unindexed_items` (never silently dropped), and returns a pre-filled `#stack=` zero-tracking browser sandbox URL. |
+
+---
+
+## Official Python SDK &amp; CLI (`pip install pubbias` · Zero Dependencies)
+
+`pubbias` uses **100% Python `3.9+` standard library** (`dependencies = []`) — zero transitive supply-chain bloat and zero API keys:
+
+```bash
+pip install pubbias
+
+# Terminal CLI audit commands
+pubbias intervention Mitopure
+pubbias nct NCT04664361
+pubbias doi 10.1007/s11357-022-00705-1 10.1017/s0007114526107302 10.3390/ijms25105503
+pubbias stack urolithin-a:115,nmn:68,creatine:18
+
+# Run directly as a stdio MCP server via uvx (zero persistent install)
+uvx pubbias
+# or explicit bridge binary:
+uvx --from pubbias pubbias-mcp
+```
+
+```python
+from pubbias import (
+    audit_intervention,
+    audit_nct,
+    bayesian_shrinkage,
+    build_stack_sandbox_url,
+    verify_doi_batch,
+)
+
+# 1. Resolve commercial brand ("Mitopure" -> "urolithin-a") & audit NIH denominator
+ua = audit_intervention("Mitopure", rho_sel=0.70)
+print(ua["statutory_registry_facts"], ua["bayesian_selection_model"], ua["verify_url"])
+
+# 2. O(log N) bucket audit of an 8-digit NIH ClinicalTrials.gov trial
+trial = audit_nct("NCT04664361")
+print(trial["trial"]["lag_tier"], trial["trial"]["publication_outcome"], trial["verify_url"])
+
+# 3. Batch-screen systematic review / meta-analysis candidate DOIs & PMIDs
+screen = verify_doi_batch([
+    "10.1007/s11357-022-00705-1",  # -> INCLUDE_PRIMARY_RCT
+    "10.1017/s0007114526107302",   # -> EXCLUDE_PROTOCOL_MIRAGE
+    "10.3390/ijms25105503",        # -> EXCLUDE_REVIEW_OR_EDITORIAL
+])
+print(screen["included_primary_count"], screen["excluded_mirage_or_secondary_count"])
+
+# 4. Offline explicit-denominator Bayesian file-drawer shrinkage (zero network required)
+posterior = bayesian_shrinkage(
+    pub_trials=[{"n": 30, "d_hat": 0.62}, {"n": 66, "d_hat": 0.58}],
+    silent_trials=[{"n": 131, "lag_months": 48.0}, {"n": 80, "lag_months": 30.0}],
+    rho_sel=0.70,
+)
+print(posterior["pubbias_survival_score"], posterior["hype_inflation_pct"])
+
+# 5. Generate browser-local zero-tracking Monthly Hype Tax sandbox deep link (#stack=...&src=pypi)
+print(build_stack_sandbox_url([("Mitopure", 115), ("Uthever", 68), ("creatine", 18)]))
+```
 
 ---
 
@@ -133,4 +191,4 @@ npm test
 
 ## License
 
-Released under the [MIT License](./LICENSE).
+Released under the [MIT License](https://github.com/pubbias/pubbias-agent-starter/blob/main/LICENSE).

@@ -57,6 +57,8 @@
     "metascience",
     "bibliometrics",
     "longevity",
-    "bioinformatics"
+    "bioinformatics",
+    "pypi",
+    "python-sdk"
   ]
 }

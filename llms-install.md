@@ -6,7 +6,7 @@ This document enables AI coding agents (**Cline**, **Roo Code**, **Claude Code**
 
 - **API Keys Required**: **None** (`100%` free, keyless, read-only public endpoint).
 - **Preferred Mode**: Remote **Streamable HTTP** (`https://pubbias.com/mcp`) — requires zero local packages.
-- **Fallback Local Stdio Mode**: Node.js `v18+` (for `npx -y pubbias-mcp` or `node ./bin/pubbias-mcp.mjs`) or Docker.
+- **Fallback Local Stdio Mode**: Python `3.9+` (`uvx pubbias` / `pip install pubbias && pubbias-mcp`), Node.js `v18+` (`npx -y pubbias-mcp`), or Docker.
 
 ---
 
@@ -49,9 +49,22 @@ For **Claude Desktop / Claude Code / Cursor / Windsurf / VS Code** (`mcp.json`):
 }
 ```
 
-### Option B: Local Node.js `stdio` Bridge (for stdio-only MCP hosts)
+### Option B: Local Python `uvx` or Node.js `npx` `stdio` Bridge (for stdio-only MCP hosts)
 
-If the host only supports `stdio` subprocesses, clone `https://github.com/pubbias/pubbias-agent-starter` (or use `npx` once `pubbias-mcp` is installed):
+Using **Python / `uv`** (`pypi:pubbias`, zero runtime dependencies):
+
+```json
+{
+  "mcpServers": {
+    "pubbias": {
+      "command": "uvx",
+      "args": ["pubbias"]
+    }
+  }
+}
+```
+
+Using **Node.js / `npx`** (`npm:pubbias-mcp`, zero runtime dependencies):
 
 ```json
 {

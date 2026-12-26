@@ -2,6 +2,11 @@
 .github
 .gitignore
 node_modules
+src
+pyproject.toml
+dist
+build
+*.egg-info
 assets
 examples
 tests

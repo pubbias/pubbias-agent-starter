@@ -1,0 +1,72 @@
+name: Publish pubbias to PyPI (OIDC Trusted Publisher + PEP 740 Attestations)
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build pure-Python sdist + wheel & run zero-dep SDK smoke suite
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install isolated build and metadata verification tools
+        run: python -m pip install --upgrade pip build twine
+
+      - name: Run zero-dependency Python SDK, math parity & stdio MCP test suite
+        run: PYTHONPATH=src python -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Build pure-Python sdist and universal wheel
+        run: python -m build --sdist --wheel --outdir dist/
+
+      - name: Verify strict PyPI metadata and README Markdown rendering
+        run: twine check --strict dist/*
+
+      - name: Smoke-test installed wheel in clean zero-dep virtualenv
+        run: |
+          python -m venv /tmp/pubbias_wheel_venv
+          /tmp/pubbias_wheel_venv/bin/pip install --no-deps dist/*.whl
+          test "$(/tmp/pubbias_wheel_venv/bin/pubbias --version)" = "1.2.0"
+          test "$(/tmp/pubbias_wheel_venv/bin/pubbias-mcp --version)" = "1.2.0"
+          /tmp/pubbias_wheel_venv/bin/python -c "import pubbias; assert pubbias.__version__ == '1.2.0'"
+
+      - name: Upload verified distributions
+        uses: actions/upload-artifact@v4
+        with:
+          name: pypi-package-dists
+          path: dist/
+          if-no-files-found: error
+
+  publish-pypi:
+    name: Publish to PyPI via OIDC Trusted Publisher (PEP 740 Signed)
+    needs: [build-and-test]
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/pubbias
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Download verified distributions
+        uses: actions/download-artifact@v4
+        with:
+          name: pypi-package-dists
+          path: dist/
+
+      - name: Publish distributions & PEP 740 Sigstore attestations to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          attestations: true
+          print-hash: true

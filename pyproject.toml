@@ -1,0 +1,81 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pubbias"
+version = "1.2.0"
+description = "Zero-dependency Python SDK, CLI, and MCP stdio bridge for PubBias (pubbias.com) — auditing 5,355 NIH ClinicalTrials.gov trial denominators, >24m unreported participant shares, 5-Tier Primary Result Gate paper DOIs/PMIDs, and Bayesian publication-bias shrinkage."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "PubBias", email = "audit@pubbias.com" },
+]
+keywords = [
+  "mcp-server",
+  "model-context-protocol",
+  "mcp",
+  "agent-skills",
+  "claude-skills",
+  "claude-code-plugin",
+  "gemini-cli-extension",
+  "ai-agents",
+  "clinical-trials",
+  "clinicaltrials-gov",
+  "publication-bias",
+  "pubmed",
+  "evidence-based-medicine",
+  "systematic-review",
+  "metascience",
+  "bibliometrics",
+  "longevity",
+  "bioinformatics",
+  "pypi",
+  "python-sdk"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Healthcare Industry",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+"Homepage" = "https://pubbias.com"
+"Documentation" = "https://pubbias.com/methodology"
+"Benchmark Audit" = "https://pubbias.com/trial/NCT04664361"
+"Longevity Leaderboard" = "https://pubbias.com/outcome/cellular-aging-nad-biomarkers"
+"Privacy Policy" = "https://pubbias.com/privacy"
+"Stack Sandbox" = "https://pubbias.com/#stack=urolithin-a:115,nmn:68,resveratrol:45,creatine:18"
+"MCP Server" = "https://pubbias.com/.well-known/mcp.json"
+"Repository" = "https://github.com/pubbias/pubbias-agent-starter"
+
+[project.scripts]
+pubbias = "pubbias.cli:main"
+pubbias-mcp = "pubbias.mcp_bridge:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["pubbias*"]
+
+[tool.setuptools.package-data]
+pubbias = ["py.typed"]
