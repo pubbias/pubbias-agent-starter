@@ -1,0 +1,40 @@
+name: Publish pubbias-mcp to npm (OIDC Trusted Publisher)
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish-npm:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22 with npm registry
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Upgrade npm for OIDC Trusted Publishing support
+        run: npm install -g npm@latest
+
+      - name: Run zero-dependency smoke tests
+        run: npm test
+
+      - name: Publish pubbias-mcp with Sigstore provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --provenance --access public
+
+      - name: Trigger npmmirror sync
+        if: always()
+        run: |
+          curl -sS -m 10 -X PUT "https://registry.npmmirror.com/pubbias-mcp/sync" || true
+          curl -sS -m 10 -X POST "https://registry-direct.npmmirror.com/-/package/pubbias-mcp/syncs" || true
