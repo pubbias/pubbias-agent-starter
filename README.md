@@ -24,6 +24,15 @@
     <a href="https://pubbias.com/trial/NCT04664361"><img src="https://pubbias.com/badge/nct/NCT04664361.svg" alt="NCT04664361 5-Tier Primary Gate Verdict Badge" /></a>
     <a href="https://colab.research.google.com/github/pubbias/pubbias-agent-starter/blob/main/notebooks/pubbias_doi_audit_and_dehype_demo.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open PubBias DOI Audit &amp; Bayesian De-Hype Demo in Google Colab" /></a>
   </p>
+
+  <p>
+    <sub>
+      <a href="https://pubbias.github.io/pubbias-agent-starter/"><strong>Protocol &amp; SDK Docs (GitHub Pages)</strong></a> ·
+      <a href="https://pubbias.readthedocs.io/en/latest/"><strong>Read the Docs</strong></a> ·
+      <a href="https://www.postman.com/pubbias-protocol/pubbias-clinical-denominator-and-doi-audit/overview"><strong>Postman Public API Workspace</strong></a> ·
+      <a href="https://app.swaggerhub.com/apis-docs/pubbiasresearch/pubbias-clinical-denominator-audit/1.2.0"><strong>SwaggerHub OpenAPI 3.1</strong></a>
+    </sub>
+  </p>
 </div>
 
 ---
