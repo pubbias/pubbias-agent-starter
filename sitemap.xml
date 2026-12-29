@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+         <loc>https://pubbias.github.io/pubbias-agent-starter/</loc>
+         <lastmod>2026-12-29</lastmod>
+    </url>
+    <url>
+         <loc>https://pubbias.github.io/pubbias-agent-starter/mcp-and-openapi/</loc>
+         <lastmod>2026-12-29</lastmod>
+    </url>
+    <url>
+         <loc>https://pubbias.github.io/pubbias-agent-starter/methodology-and-math/</loc>
+         <lastmod>2026-12-29</lastmod>
+    </url>
+    <url>
+         <loc>https://pubbias.github.io/pubbias-agent-starter/primary-result-gate/</loc>
+         <lastmod>2026-12-29</lastmod>
+    </url>
+    <url>
+         <loc>https://pubbias.github.io/pubbias-agent-starter/sdk-python-ts-r/</loc>
+         <lastmod>2026-12-29</lastmod>
+    </url>
+</urlset>
