@@ -102,7 +102,7 @@ All `GET /api/*` endpoints return `Access-Control-Allow-Origin: *` for browser s
 - `GET https://pubbias.com/api/interventions/{slug}/trials?status=ghosts&limit=25&offset=0` — Paginated trial ledger filtered by `all | ghosts | disclosed | window | ongoing | exempt`.
 - `GET https://pubbias.com/api/trials/{nct_id}` — Single-trial `O(log N)` bucket lookup (e.g., `NCT04664361`).
 - `GET https://pubbias.com/api/publications?q={DOI_or_PMID}` — Reverse paper gate verification (e.g., `10.1007/s11357-022-00705-1`).
-- `GET https://pubbias.com/api/outcomes/{outcome_slug}` — Domain-specific subset rankings (e.g., `longevity-aging`).
+- `GET https://pubbias.com/api/outcomes/{outcome_slug}` — Domain-specific subset rankings (e.g., `cellular-aging-nad-biomarkers`).
 - `GET https://pubbias.com/api/sponsors` & `/api/sponsors/{slug}` — Top 150 clinical trial sponsor disclosure cards.
 - `GET https://pubbias.com/api/search?q={query}` — Unified omni-search across brands, molecules, `NCT` IDs, `DOI`/`PMID`s, outcomes, and sponsors.
 - **Markdown Mirrors (`X-Robots-Tag: noindex`)**: Append `.md` to any canonical entity path (`/intervention/nmn.md`, `/trial/NCT04664361.md`, `/methodology.md`) or send `Accept: text/markdown`.

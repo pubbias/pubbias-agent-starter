@@ -15,7 +15,7 @@
 | :--- | :--- | :--- |
 | **Unique NIH Interventional Trials** | **5,355** (`3,989` completed auditable) | [pubbias.com](https://pubbias.com) |
 | **Completed Participant Denominator** | **586,662** (`2,042/3,989` trials disclosed) | [pubbias.com/methodology](https://pubbias.com/methodology) |
-| **Overdue `>24m` Unreported Volume** | **25.0%** participant-weighted (`31.5%` entity median) | [Longevity & Aging Outcome Leaderboard](https://pubbias.com/outcome/longevity-aging) |
+| **Overdue `>24m` Unreported Volume** | **25.0%** participant-weighted (`31.5%` entity median) | [Longevity & Aging Outcome Leaderboard](https://pubbias.com/outcome/cellular-aging-nad-biomarkers) |
 | **Intercepted Literature Mirages** | **732** trials with review/protocol-only hits | [NCT04664361 Benchmark Case](https://pubbias.com/trial/NCT04664361) |
 | **Permanent Academic Whitepaper DOI** | [`10.5281/zenodo.25664438`](https://doi.org/10.5281/zenodo.25664438) (CC BY 4.0) | [CERN Zenodo Record 25664438](https://zenodo.org/records/25664438) |
 
@@ -41,7 +41,7 @@ To avoid duplicate indexing across documentation mirrors, inspect full live tria
 - **Commercial Synonym Normalization (`Mitopure -> Urolithin A`)**: [https://pubbias.com/intervention/urolithin-a](https://pubbias.com/intervention/urolithin-a)
 - **NAD+ Precursor Denominator Comparison (`NMN` & `Nicotinamide Riboside`)**: [https://pubbias.com/intervention/nmn](https://pubbias.com/intervention/nmn) · [https://pubbias.com/intervention/nicotinamide-riboside](https://pubbias.com/intervention/nicotinamide-riboside)
 - **Canonical Review-Table Mirage Regression Case (`NCT04664361`)**: [https://pubbias.com/trial/NCT04664361](https://pubbias.com/trial/NCT04664361)
-- **8 Domain-Specific Outcome Leaderboards**: e.g., [Longevity & Aging](https://pubbias.com/outcome/longevity-aging), [Cognition & Neuro](https://pubbias.com/outcome/cognition-memory-neuro), [Muscle & Physical Performance](https://pubbias.com/outcome/muscle-strength-performance)
+- **8 Domain-Specific Outcome Leaderboards**: e.g., [Longevity & Aging](https://pubbias.com/outcome/cellular-aging-nad-biomarkers), [Cognition & Neuro](https://pubbias.com/outcome/cognition-memory-neuro), [Muscle & Physical Performance](https://pubbias.com/outcome/muscle-physical-performance)
 - **Client-Side `#stack=` Monthly Hype Tax Sandbox**: [https://pubbias.com/#stack=urolithin-a:115,nmn:68,creatine:18](https://pubbias.com/#stack=urolithin-a:115,nmn:68,creatine:18)
 
 ---
