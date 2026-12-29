@@ -22,6 +22,8 @@
     <a href="https://pubbias.com/intervention/nmn"><img src="https://pubbias.com/badge/intervention/nmn.svg" alt="NMN Live Denominator Badge" /></a>
     <a href="https://pubbias.com/intervention/resveratrol"><img src="https://pubbias.com/badge/intervention/resveratrol.svg" alt="Resveratrol Live Denominator Badge" /></a>
     <a href="https://pubbias.com/trial/NCT04664361"><img src="https://pubbias.com/badge/nct/NCT04664361.svg" alt="NCT04664361 5-Tier Primary Gate Verdict Badge" /></a>
+    <a href="https://glama.ai/mcp/servers/pubbias/pubbias-agent-starter"><img src="https://glama.ai/mcp/servers/pubbias/pubbias-agent-starter/badges/score.svg" alt="pubbias/pubbias-agent-starter MCP server" /></a>
+    <a href="https://glama.ai/mcp/connectors/com.pubbias/mcp"><img src="https://glama.ai/mcp/connectors/com.pubbias/mcp/badges/score.svg" alt="PubBias MCP connector" /></a>
     <a href="https://colab.research.google.com/github/pubbias/pubbias-agent-starter/blob/main/notebooks/pubbias_doi_audit_and_dehype_demo.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open PubBias DOI Audit &amp; Bayesian De-Hype Demo in Google Colab" /></a>
   </p>
 
@@ -57,8 +59,10 @@ When an LLM or RAG pipeline searches PubMed or full-text biomedical corpora for 
 | **4** | **Official MCP Registry, Python `uvx` &amp; Node `stdio`** | `server.json`<br />`pyproject.toml` (`pubbias`)<br />`package.json` (`pubbias-mcp`) | Streamable HTTP: `https://pubbias.com/mcp`<br />Python stdio: `uvx pubbias` *(or `pip install pubbias && pubbias-mcp`)*<br />Node stdio: `npx -y pubbias-mcp` |
 | **5** | **Cursor IDE** | `.cursor/mcp.json`<br />`.cursor/rules/pubbias.mdc` | Clone or copy `.cursor/mcp.json` (`"url": "https://pubbias.com/mcp"`) |
 | **6** | **Cline / Roo Code** | `llms-install.md`<br />`assets/logo-400.png` | Point Cline at `llms-install.md` or add `"type": "streamableHttp", "url": "https://pubbias.com/mcp"` |
-| **7** | **Glama.ai &amp; VS Code Copilot / Windsurf** | `glama.json`<br />`/.well-known/mcp/server-card.json` | Add `"pubbias": { "type": "http", "url": "https://pubbias.com/mcp" }` in `mcp.json` |
+| **7** | **Glama.ai &amp; VS Code Copilot / Windsurf** | `glama.json`<br />`/.well-known/mcp/server-card.json` | Add `"pubbias": { "type": "http", "url": "https://pubbias.com/mcp" }` in `mcp.json` ([Glama Server](https://glama.ai/mcp/servers/pubbias/pubbias-agent-starter) · [Glama Connector](https://glama.ai/mcp/connectors/com.pubbias/mcp)) |
 | **8** | **Docker / Multi-Arch OCI Container** (`linux/amd64` + `linux/arm64`, `USER node`) | `Dockerfile`<br />`DOCKERHUB_OVERVIEW.md`<br />`SECURITY.md` | `docker run -i --rm docker.io/pubbias/mcp:1.2.0`<br />*(or GHCR: `docker run -i --rm ghcr.io/pubbias/pubbias-mcp:1.2.0`)* |
+
+> **Inspect &amp; Test Online Before Installing**: Browse all 6 read-only tool schemas, verify container &amp; quality scores on [Glama MCP Servers (`pubbias/pubbias-agent-starter`)](https://glama.ai/mcp/servers/pubbias/pubbias-agent-starter) and [Glama Remote Connectors (`com.pubbias/mcp`)](https://glama.ai/mcp/connectors/com.pubbias/mcp), or run live keyless requests in your browser via [Glama MCP Inspector](https://glama.ai/mcp/inspector).
 
 ---
 
