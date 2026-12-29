@@ -25,6 +25,7 @@
     <a href="https://glama.ai/mcp/servers/pubbias/pubbias-agent-starter"><img src="https://glama.ai/mcp/servers/pubbias/pubbias-agent-starter/badges/score.svg" alt="pubbias/pubbias-agent-starter MCP server" /></a>
     <a href="https://glama.ai/mcp/connectors/com.pubbias/mcp"><img src="https://glama.ai/mcp/connectors/com.pubbias/mcp/badges/score.svg" alt="PubBias MCP connector" /></a>
     <a href="https://colab.research.google.com/github/pubbias/pubbias-agent-starter/blob/main/notebooks/pubbias_doi_audit_and_dehype_demo.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open PubBias DOI Audit &amp; Bayesian De-Hype Demo in Google Colab" /></a>
+    <a href="https://www.tensorblock.co/mcp/servers/github-pubbias-pubbias-agent-starter-73b1b33e"><img src="https://mcp-index.tensorblock.co/v1/servers/github-pubbias-pubbias-agent-starter-73b1b33e/badge.svg" alt="Indexed on TensorBlock MCP Index" /></a>
   </p>
 
   <p>
